@@ -1,0 +1,445 @@
+:root {
+  /* Marca */
+  --cor-marca: #0F766E;
+  --cor-marca-escura: #115E59;
+  --cor-marca-clara: #CCFBF1;
+
+  /* Fundo e superfície */
+  --bg: #F8FAFC;
+  --superficie: #FFFFFF;
+  --superficie-alt: #F1F5F9;
+  --borda: #E2E8F0;
+  --borda-forte: #CBD5E1;
+
+  /* Texto */
+  --texto: #0F172A;
+  --texto-suave: #64748B;
+  --texto-inverso: #FFFFFF;
+
+  /* Semânticas — valores grandes / cards */
+  --receita: #16A34A;
+  --essencial: #EA580C;
+  --nao-essencial: #DC2626;
+  --sobra-positiva: #2563EB;
+  --sobra-negativa: #B91C1C;
+
+  /* Semânticas — texto pequeno / tabela */
+  --receita-forte: #15803D;
+  --essencial-forte: #C2410C;
+  --nao-essencial-forte: #B91C1C;
+
+  /* Feedback */
+  --sucesso: #15803D;
+  --aviso: #B45309;
+  --erro: #B91C1C;
+
+  /* Forma */
+  --raio: 10px;
+  --raio-pequeno: 6px;
+  --sombra: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .1);
+  --espaco: 16px;
+
+  /* Hover neutro de linha */
+  --hover-linha: #EEF2F6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--cor-marca);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+/* Atualize estas variáveis */
+:root {
+  --bg: #F1F5F9;
+  /* Um cinza um pouco mais escuro para dar contraste */
+  --superficie: #FFFFFF;
+  --sidebar-bg: #0F172A;
+  /* Slate bem escuro */
+  --sidebar-texto: #94A3B8;
+  --sidebar-texto-ativo: #FFFFFF;
+  --sidebar-ativo-bg: #1E293B;
+  /* ... mantenha as outras cores de marca e semânticas ... */
+}
+
+/* Novo Layout com Sidebar */
+.layout-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-texto);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar .logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sidebar-texto-ativo);
+  margin-bottom: 24px;
+  padding-left: 12px;
+}
+
+.sidebar a {
+  color: var(--sidebar-texto);
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+}
+
+.sidebar a:hover {
+  background: var(--sidebar-ativo-bg);
+  color: var(--sidebar-texto-ativo);
+}
+
+.sidebar a.ativo {
+  background: var(--cor-marca);
+  color: #FFFFFF;
+}
+
+.conteudo-principal {
+  flex: 1;
+  padding: 32px 40px;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.header {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header .marca {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--cor-marca);
+}
+
+.header nav a {
+  margin-left: 20px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.header nav a:hover {
+  color: var(--cor-marca);
+  text-decoration: none;
+}
+
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+}
+
+.totais {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco);
+  margin: 20px 0;
+}
+
+.total-card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 16px;
+}
+
+.total-card .rotulo {
+  font-size: 13px;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.total-card .valor {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.cor-receita {
+  color: var(--receita);
+}
+
+.cor-essencial {
+  color: var(--essencial);
+}
+
+.cor-nao-essencial {
+  color: var(--nao-essencial);
+}
+
+.cor-sobra {
+  color: var(--sobra-positiva);
+}
+
+.cor-sobra-neg {
+  color: var(--sobra-negativa);
+}
+
+.tabela-wrapper {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  font-size: 14px;
+}
+
+.tabela th {
+  color: var(--texto-suave);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: var(--superficie-alt);
+}
+
+.tabela tbody tr:nth-child(even) {
+  background: var(--superficie-alt);
+}
+
+.tabela tbody tr:hover {
+  background: var(--hover-linha);
+}
+
+.tabela tbody tr.selecionada {
+  background: var(--cor-marca-clara);
+}
+
+.tabela tbody tr.selecionada:hover {
+  background: var(--cor-marca-clara);
+}
+
+.tabela td.cor-receita {
+  color: var(--receita-forte);
+}
+
+.tabela td.cor-essencial {
+  color: var(--essencial-forte);
+}
+
+.tabela td.cor-nao-essencial {
+  color: var(--nao-essencial-forte);
+}
+
+.tabela td.direita,
+.tabela th.direita {
+  text-align: right;
+}
+
+.tabela td.centro,
+.tabela th.centro {
+  text-align: center;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--raio-pequeno);
+  border: 1px solid var(--borda-forte);
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+
+.botao:hover {
+  background: var(--superficie-alt);
+}
+
+.botao:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.botao-primario {
+  background: var(--cor-marca);
+  border-color: var(--cor-marca);
+  color: var(--texto-inverso);
+}
+
+.botao-primario:hover {
+  background: var(--cor-marca-escura);
+  border-color: var(--cor-marca-escura);
+}
+
+.botao-perigo {
+  background: var(--nao-essencial);
+  border-color: var(--nao-essencial);
+  color: var(--texto-inverso);
+}
+
+.botao-perigo:hover {
+  background: #991B1B;
+  border-color: #991B1B;
+}
+
+.botao-fantasma {
+  background: transparent;
+  border-color: transparent;
+  color: var(--texto-suave);
+}
+
+.botao-fantasma:hover {
+  background: var(--superficie-alt);
+  color: var(--texto);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.campo label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 9px 12px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-pequeno);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--cor-marca);
+  box-shadow: 0 0 0 3px var(--cor-marca-clara);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-marca-clara);
+  color: var(--cor-marca-escura);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.navegacao-mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 8px;
+}
+
+.navegacao-mes .titulo {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.navegacao-mes .controles {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  width: 480px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.modal h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.modal .acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .totais {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
